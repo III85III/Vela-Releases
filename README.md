@@ -4,7 +4,7 @@
 
 Vela opens on a quiet orbital landscape. Start a search, pick up your last tab, or find a bookmark you saved in another browser. The Chromium engine starts when a page or a browser feature needs it.
 
-[Download the Windows beta](https://github.com/III85III/Vela-Releases/releases/tag/v1.1.0) · [Visit Vela](https://iii85iii.github.io/Vela-Releases/) · [Privacy](https://iii85iii.github.io/Vela-Releases/privacy.html)
+[Download the Windows beta](https://github.com/III85III/Vela-Releases/releases/tag/v1.2.0) · [Visit Vela](https://iii85iii.github.io/Vela-Releases/) · [Privacy](https://iii85iii.github.io/Vela-Releases/privacy.html)
 
 ![Vela in Night orbit](night.png)
 
@@ -14,11 +14,23 @@ Vela opens on a quiet orbital landscape. Start a search, pick up your last tab, 
 | --- | --- |
 | Ctrl + Shift + A | Search open tabs and jump straight to one |
 | Ctrl + Shift + O | Search your locally imported Chrome and Firefox library |
-| Ctrl + K | Open the assistant for a model service you configure |
+| Ctrl + Space | Find a tool by name |
 
 Switch from Night orbit to Opal orbit with one click. Use Performance to put eligible inactive tabs to sleep. Choose English or Persian in the welcome panel. Some controls are still in English.
 
-## Your own orbit · 1.1
+## Two pages, one window · 1.2
+
+![Vertical tabs and tools](workspace.png)
+
+Open two sites in separate tabs. Right-click the other tab and select **Split with this tab**. Use ⇄ to put the other page under the toolbar. Toggle the collapsible vertical tab list in **Tools → Vertical tabs & sidebar**.
+
+- **Spaces** keeps your sign-ins, bookmarks and settings in separate local profiles.
+- **Island** floats above your window with playback controls and download status.
+- **Focus** runs a timer and blocks new visits to domains you list. **Boost** puts eligible idle tabs to sleep. Battery saver pauses wallpaper animation.
+- **Drop** transfers one file on trusted private Wi-Fi. The link is unencrypted and expires after five minutes. Anyone on the network with the link may use it. Incoming files require confirmation, are limited to 128 MiB and use the .download suffix. Verify files before opening them.
+- Use **Reader view**, save a full-page PNG or search text PDFs locally. Translation sends the public page address to Google Translate after language selection.
+
+## More ways to browse
 
 - **Ctrl + Shift + N** opens a private window. Temporary files can remain after a crash. Downloads are kept.
 - **Tab groups** are available from the tab context menu. Search by group with Ctrl + Shift + A.
