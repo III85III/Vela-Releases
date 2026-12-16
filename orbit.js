@@ -43,7 +43,7 @@ for(const [a,b] of rings){
 function orbit(front,stretch){
  c.drawImage(band,0,front?1024:0,2048,1024,-2*r,front?0:-2*r*stretch,4*r,2*r*stretch)
  for(const [a,b,f] of dust){
-  const angle=a+time*.13/(b*b)
+  const angle=a+time*.09/(b*b)
   if(Math.sin(angle)>0!==front)continue
   c.fillStyle='rgba(255,234,201,'+(.3+.7*f)+')'
   c.fillRect(Math.cos(angle)*r*b,Math.sin(angle)*r*b*stretch,1.6*f+.35,1.4*f+.35)
@@ -65,7 +65,7 @@ function draw(){
  c.fillStyle=glow;c.fillRect(-2*r,-2.2*r,4*r,4*r)
  for(const n of [2.03,2.38]){
   c.beginPath();c.ellipse(0,0,n*r,n*r*.46,0,0,Math.PI*2);c.strokeStyle='#ffddb44a';c.lineWidth=.8;c.stroke()
-  const a=time*.18+n*12
+  const a=time*.105+n*12
   c.beginPath();c.arc(Math.cos(a)*n*r,Math.sin(a)*n*r*.46,n===2.03?3:5,0,7);c.fillStyle='#ffdfbb';c.fill()
  }
  orbit(false,stretch)
@@ -76,25 +76,34 @@ function draw(){
 let frame
 function loop(now){
  if(paused||!visible)return
- if(now-last>32){
- time+=Math.min(.06,(now-last)/1000);last=now
- dx+=(tx-dx)*.09;dy+=(ty-dy)*.09;draw()
+ if(now-last>=14){
+ const dt=Math.min(.04,(now-last)/1000)
+ time+=dt;last=now
+ const follow=1-Math.exp(-dt*5)
+ dx+=(tx-dx)*follow;dy+=(ty-dy)*follow;draw()
  }
  frame=requestAnimationFrame(loop)
 }
 function update(){
  cancelAnimationFrame(frame)
+ document.body.classList.toggle('still',paused)
  $('#pause').textContent=paused?'▶':'Ⅱ'
  $('#pause').setAttribute('aria-label',fa?(paused?'پخش':'توقف'):(paused?'Play animation':'Pause animation'))
  if(!paused&&visible)frame=requestAnimationFrame(loop)
 }
-canvas.onpointerdown=e=>{drag=[e.clientX,tilt];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointerdown=e=>{drag=[e.clientX,tilt,e.clientY];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{
+ if(e.pointerType==='touch'){
+  if(!drag)return
+  const x=Math.abs(e.clientX-drag[0]),y=Math.abs(e.clientY-drag[2])
+  if(y>x||x<8)return
+ }
  const dir=fa?-1:1
- tx=dir*(2*e.clientX/w-1);ty=2*(e.clientY-canvas.getBoundingClientRect().top)/h-1
- if(drag){tilt=Math.max(-.55,Math.min(.76,drag[1]+dir*(e.clientX-drag[0])/r));if(paused)draw()}
+ const bounds=canvas.getBoundingClientRect()
+ tx=dir*(2*(e.clientX-bounds.left)/bounds.width-1);ty=2*(e.clientY-bounds.top)/bounds.height-1
+ if(drag){tilt=Math.max(-.55,Math.min(.76,drag[1]+dir*(e.clientX-drag[0])/(1.65*r)));if(paused)draw()}
 }
-canvas.onlostpointercapture=()=>drag=null
+canvas.onlostpointercapture=()=>{drag=null;tx=ty=0}
 canvas.onpointerleave=()=>{tx=ty=0}
 $('#pause').onclick=()=>{paused=!paused;update()}
 reduced.onchange=()=>{paused=reduced.matches;update()}
