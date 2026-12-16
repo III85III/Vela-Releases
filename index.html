@@ -1,11 +1,40 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vela — A quieter Windows browser</title><meta name="description" content="Explore Vela for Windows. Search across imported bookmarks, switch between orbital themes and put idle tabs to sleep."><meta property="og:image" content="https://iii85iii.github.io/Vela-Releases/night.png"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="vela.css">
-<header><a href="./" class="brand"><img width="34" src="favicon.ico" alt=""> Vela</a><nav><a href="privacy.html">Privacy</a>　<a href="https://github.com/III85III/Vela-Releases/issues">Feedback ↗</a></nav></header>
-<main><section><small>WINDOWS x64　 /　 PUBLIC BETA</small><h1>A little more space<br>to <em>think.</em></h1><p>Compare two pages side by side. Keep projects in separate spaces. Press Ctrl + Space to find your next tool.</p>
-<a class="cta" href="https://github.com/III85III/Vela-Releases/releases/tag/v1.3.0">Get Vela for Windows　↓</a>
-<p class="fine">Choose from 20 interface languages, including Persian, Arabic, Japanese and Spanish. Some dialogs remain in English.</p><p class="fine">1.3.0 Beta · .NET Framework 4.8 · Unsigned build<br>Check the file hash before installing. Close Vela before upgrading.</p></section>
-<figure><img id="shot" src="night.png" alt="Vela browser with its centered search bar and orbital landscape"><figcaption><button aria-pressed="true" onclick="theme(false)">☾　Night orbit</button><button aria-pressed="false" onclick="theme(true)">☼　Opal orbit</button></figcaption></figure>
-<article><div><small>01　 /　 COMPARE</small><h2>Two pages together.</h2><p>Right-click a second loaded tab and choose Split with this tab. Swap pages with ⇄.</p></div><div><small>02　 /　 ORGANIZE</small><h2>A space for each project.</h2><p>Give work and personal browsing their own local profiles. Fold vertical tabs into a narrow rail.</p></div><div><small>03　 /　 READ</small><h2>Keep your place.</h2><p>Open a distraction-free text view, search a local PDF or save a long page as one PNG.</p></div></article>
-<figure><img src="workspace.png" loading="lazy" alt="Vela with vertical tabs and the tools panel open"><figcaption>Tools &amp; spaces　 ·　 Ctrl + Space</figcaption></figure>
-<section lang="fa" dir="rtl"><h2>مرورگر ویلا برای ویندوز</h2><p>از بخش زبان در تنظیمات، یکی از ۲۰ زبان رابط را انتخاب کنید. بعضی پیام‌ها هنوز انگلیسی‌اند.</p><p>در اولین اجرا زبان فارسی را انتخاب کنید. بعضی بخش‌ها هنوز انگلیسی‌اند. این نسخه آزمایشی است و امضای ویندوز ندارد. برای ابزارها Ctrl + Space را بزنید. برای نمایش دو صفحه روی زبانهٔ دوم راست‌کلیک کنید. انتقال فایل فقط روی وای‌فای خصوصی قابل اعتماد انجام شود. برای همگام‌سازی نشانک‌ها پوشهٔ مشترک و کلید یکسان انتخاب کنید. گذرواژه‌ها منتقل نمی‌شوند.</p><a href="https://github.com/III85III/Vela-Releases/releases/tag/v1.3.0">دریافت نسخهٔ آزمایشی ←</a></section></main>
-<footer>Vela　 /　 <a href="privacy.html">Privacy</a>　 /　 <a href="https://github.com/III85III/Vela-Releases">Release guide ↗</a></footer>
-<script>function theme(day){document.body.classList.toggle('day',day);document.querySelector('#shot').src=day?'light.png':'night.png';document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===day)))}</script></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela — A browser for Windows</title>
+<meta name="description" content="Explore Vela for Windows. Put two tabs side by side, separate projects into spaces and choose from 20 interface languages.">
+<meta property="og:image" content="https://iii85iii.github.io/Vela-Releases/night.png">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="orbit.css"><script defer src="orbit.js"></script>
+</head><body>
+<header><a class="brand" href="./"><img src="favicon.ico" width="36" height="36" alt="">Vela</a>
+<nav><a href="#tour" data-fa="گشت در ویلا">Explore</a><a href="privacy.html" data-fa="حریم خصوصی">Privacy</a><a href="https://github.com/III85III/Vela-Releases/issues" data-fa="بازخورد ↗">Feedback ↗</a></nav>
+<button id="lang" lang="fa">◎　فارسی</button></header>
+<main>
+<section class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="intro">
+<small data-fa="مرورگر ویلا برای ویندوز">Vela browser for Windows</small>
+<h1><span data-fa="فضایی برای">Room to</span><br><em data-fa="کشف کردن">wander.</em></h1>
+<p data-fa="دو صفحه رو کنار هم باز کن. برای هر پروژه فضای جدا بساز و با یه میان‌بر به ابزارهای مورد علاقه‌ات برس.">Open two pages side by side. Give each project its own space. Keep your tools one shortcut away.</p>
+<a class="cta" href="https://github.com/III85III/Vela-Releases/releases/download/v1.3.0/Vela.msi"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M0 2l8-1v7H0zm10-1L18 0v8h-8zM0 10h8v7l-8-1zm10 0h8v8l-8-1z"/></svg><span data-fa="دانلود برای ویندوز">Download for Windows</span> ↓</a>
+<div class="meta"><span data-fa="بتای ۱.۳.۰ · بدون امضا">1.3.0 Beta · Unsigned</span>　<a href="#install" data-fa="نسخهٔ قابل‌حمل و راهنما">Portable &amp; setup</a></div>
+</div>
+<div class="bar"><a href="#tour" data-fa="↓　گشت در ویلا">↓　Explore Vela</a><div><span data-fa="برای چرخاندن مدار بکش">Drag to tilt the rings</span> <button id="pause" aria-label="Pause animation">Ⅱ</button></div></div>
+</section>
+<section id="tour">
+<div class="row"><h2 data-fa="آسمونت رو انتخاب کن">Choose your sky.</h2><div class="switch"><button data-img="night" aria-pressed="true" data-fa="☾　شب">☾　Night</button><button data-img="light" aria-pressed="false" data-fa="☀　روز">☀　Day</button></div></div>
+<img id="shot" src="night.png" width="1280" height="800" alt="Vela new tab">
+<div class="features">
+<div><small>01 / 03</small><h3 data-fa="دو صفحه کنار هم">Side by side</h3><p data-fa="روی زبانهٔ دوم راست‌کلیک کن و گزینهٔ تقسیم صفحه رو بزن تا هر دو رو با هم ببینی.">Right-click a second loaded tab and choose “Split with this tab” to compare two pages.</p></div>
+<div><small>02 / 03</small><h3 data-fa="فضاهای جدا">Separate spaces</h3><p data-fa="برای کار و استفادهٔ شخصی پروفایل‌های جدا بساز. با جمع کردن زبانه‌های عمودی فضای بیشتری داری.">Keep work and personal browsing in separate local profiles. Fold vertical tabs into a narrow rail.</p></div>
+<div><small>03 / 03</small><h3 data-fa="۲۰ زبان">20 languages</h3><p data-fa="در اولین اجرا یا از بخش زبان در تنظیمات، فارسی رو انتخاب کن. بعضی پیام‌ها هنوز انگلیسی‌اند.">Pick a language at first launch or in Settings. Some dialogs still appear in English.</p></div>
+</div>
+<details><summary data-fa="نمای ابزارها و زبانه‌های عمودی　/　Ctrl + Space">See tools and vertical tabs　/　Ctrl + Space</summary><img loading="lazy" src="workspace.png" alt="Vela tools and vertical tabs"></details>
+</section>
+<section id="install"><h2 data-fa="ویلا برای ویندوز">Vela for Windows</h2>
+<p data-fa="نسخهٔ آزمایشی ۱.۳.۰ برای ویندوز ۶۴ بیتی به ‎.NET Framework 4.8 نیاز داره و امضای دیجیتال نداره. قبل از نصب هش فایل رو بررسی کن و همهٔ پنجره‌های ویلا رو ببند.">Beta 1.3.0 requires Windows x64 and .NET Framework 4.8. This build is unsigned. Verify the checksum before installing and close Vela before upgrading.</p>
+<a class="cta" href="https://github.com/III85III/Vela-Releases/releases/download/v1.3.0/Vela.msi" data-fa="نصب‌کننده ↓">Installer ↓</a>
+<a href="https://github.com/III85III/Vela-Releases/releases/download/v1.3.0/Vela-portable.zip" data-fa="نسخهٔ قابل‌حمل ↓">Portable ZIP ↓</a>
+<a href="https://github.com/III85III/Vela-Releases/releases/tag/v1.3.0" data-fa="هش و جزئیات انتشار ↗">Checksums &amp; notes ↗</a></section>
+</main><footer><strong>Vela</strong><a href="privacy.html" data-fa="حریم خصوصی">Privacy</a><a href="https://github.com/III85III/Vela-Releases">GitHub ↗</a></footer>
+</body></html>
