@@ -49,17 +49,55 @@ function orbit(front,stretch){
   c.fillRect(Math.cos(angle)*r*b,Math.sin(angle)*r*b*stretch,1.6*f+.35,1.4*f+.35)
  }
 }
+const smooth=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)}
+// Screen-space light, dust trails and the orbit share a single camera position.
+function flare(x,y,scale){
+ c.save();c.translate(x,y);c.scale(scale,scale)
+ const light=c.createRadialGradient(0,0,0,0,0,1)
+ light.addColorStop(0,'#fffce9');light.addColorStop(.065,'#ffd3a8')
+ light.addColorStop(.26,'#ff815274');light.addColorStop(1,'#ff614000')
+ c.fillStyle=light;c.globalCompositeOperation='lighter'
+ c.fillRect(-1,-1,2,2)
+ c.scale(3.3,.018);c.fillRect(-1,-1,2,2)
+ c.restore()
+}
 function draw(){
  c.clearRect(0,0,w,h)
+ const scroll=paused?0:Math.max(0,window.scrollY)
+ const start=mobile?h*.32:h*.10
+ const progress=smooth((scroll-start)/(h-start))
+ const speed=Math.sin(progress*Math.PI)
+ const cx=w*.5,cy=h*.47
+ const zoom=1+progress*progress*(mobile?2.45:3.85)
+ const originX=w*(mobile?.5:.738),originY=mobile?h-w*.42-74:h*.511
+ const X=originX+(cx-originX)*progress+dx*9
+ const Y=originY+(cy-originY)*progress+dy*9+Math.sin(time*.6)*5
  for(const [x,y,f,a] of stars){
+  const depth=1+progress*f*1.6
+  const u=(x*w-cx)*depth+dx*f*13,v=(y*h-cy)*depth+dy*f*12
+  const sx=cx+u,sy=cy+v
+  if(sx<0||sx>w||sy<0||sy>h)continue
   c.fillStyle='rgba(255,241,222,'+(.42+.27*Math.sin(time+a))+')'
-  const X=x*w+dx*f*9,Y=y*h+dy*f*8
-  c.fillRect(X,Y,f*1.7,f*1.7)
-  if(f>.987){c.fillRect(X-4,Y,9,1);c.fillRect(X,Y-4,1,9)}
+  c.fillRect(sx,sy,f*1.7,f*1.7)
+  if(speed>.03){
+   c.beginPath();c.moveTo(sx,sy);c.lineTo(sx-u*f*.085*speed,sy-v*f*.085*speed)
+   c.strokeStyle=c.fillStyle;c.lineWidth=f+.2;c.stroke()
+  }
+  if(f>.987){c.fillRect(sx-4,sy,9,1);c.fillRect(sx,sy-4,1,9)}
  }
- c.save();c.translate(w*(mobile?.5:.738)+dx*9,(mobile?h-w*.42-74:h*.511)+dy*9+Math.sin(time*.6)*5)
- c.rotate(-.43+tilt+dx*.055+.035*Math.sin(time*.4))
- const stretch=.27+dy*.08+.038*Math.cos(time*.47)
+ const meteor=(time+1)%9
+ if(meteor<1.6){
+  const x=w*(.91-.28*meteor),y=h*(.04+meteor*.22)
+  const tail=c.createLinearGradient(x,y,x+w*.14,y-h*.11)
+  tail.addColorStop(0,'#fff3d4');tail.addColorStop(1,'#ffad7400')
+  c.save();c.globalAlpha=.78*Math.sin(meteor*Math.PI/1.6)
+  c.beginPath();c.moveTo(x,y);c.lineTo(x+w*.14,y-h*.11);c.strokeStyle=tail;c.stroke()
+  flare(x,y,9);c.restore()
+ }
+ c.save();c.translate(X,Y)
+ c.rotate(-.43+tilt+dx*.055+.035*Math.sin(time*.4)+progress*.69)
+ c.scale(zoom,zoom)
+ const stretch=.27+dy*.08+.038*Math.cos(time*.47)+.17*progress
  const glow=c.createRadialGradient(0,-r*.44,0,0,-r*.44,r*1.72)
  glow.addColorStop(0,'#ffb765');glow.addColorStop(.38,'#ff8048ad');glow.addColorStop(1,'#fb514000')
  c.fillStyle=glow;c.fillRect(-2*r,-2.2*r,4*r,4*r)
@@ -70,6 +108,9 @@ function draw(){
  }
  orbit(false,stretch)
  c.drawImage(globe,-r,-r,2*r,2*r)
+ // The sun grazes the limb and travels across it as the camera turns.
+ const sun=-2.08+.93*progress+.19*Math.sin(time*.38)
+ flare(Math.cos(sun)*r,Math.sin(sun)*r,r*(.27+.32*speed))
  orbit(true,stretch)
  c.restore()
 }
@@ -87,6 +128,7 @@ function loop(now){
 function update(){
  cancelAnimationFrame(frame)
  document.body.classList.toggle('still',paused)
+ if(paused&&w)draw()
  $('#pause').textContent=paused?'▶':'Ⅱ'
  $('#pause').setAttribute('aria-label',fa?(paused?'پخش':'توقف'):(paused?'Play animation':'Pause animation'))
  if(!paused&&visible)frame=requestAnimationFrame(loop)
@@ -123,7 +165,21 @@ function language(value){
 $('#lang').onclick=()=>{language(!fa);try{localStorage.velaSite=fa?'fa':'en'}catch{}}
 try{language(localStorage.velaSite==='fa')}catch{language(false)}
 document.querySelectorAll('[data-img]').forEach(btn=>btn.onclick=()=>{
- $('#shot').src=btn.dataset.img+'.png'
+ const shot=$('#shot'),src=btn.dataset.img+'.png'
+ if(shot.getAttribute('src')===src)return
+ const layer=shot.cloneNode()
+ layer.removeAttribute('id');layer.alt='';layer.className='outgoing'
+ $('.screen').querySelector('.outgoing')?.remove()
+ shot.src=src
+ if(!paused){
+  $('.screen').append(layer)
+  shot.decode().catch(()=>{}).then(()=>{
+   if(!layer.isConnected)return
+   const center=btn.dataset.img==='light'?'80% 18%':'20% 82%'
+   const wipe=layer.animate([{clipPath:'circle(125% at '+center+')'},{clipPath:'circle(0% at '+center+')'}],{duration:940,easing:'cubic-bezier(.65,0,.2,1)'})
+   wipe.onfinish=()=>layer.remove()
+  })
+ }
  document.querySelectorAll('[data-img]').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
 })
 resize()

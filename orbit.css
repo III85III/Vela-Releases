@@ -73,32 +73,53 @@ h1:lang(fa){font-size:9vw}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 
 /* The viewport drives the transitions, leaving native wheel and touch scrolling intact. */
-.hero{overflow:clip}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(transparent,#090c18);pointer-events:none;z-index:-1}
+.hero{overflow:visible}
+
 #tour{border:0;padding-top:clamp(34px,5vw,86px)}
 #shot{box-shadow:0 30px 90px -44px #9268ba66}
 body.still{scroll-behavior:auto}
 html:has(body.still){scroll-behavior:auto}
-@keyframes drift{to{translate:0 14%;scale:1.08;opacity:.36}}
 @keyframes lift{to{translate:0 -4vh;opacity:.12}}
-@keyframes approach{from{transform:perspective(1600px) translateY(36px) rotateX(10deg) scale(.91);opacity:.64}to{transform:perspective(1600px) translateY(0) rotateX(0) scale(1);opacity:1}}
+@keyframes approach{from{transform:perspective(1600px) translateY(48px) rotateX(19deg) scale(.79);opacity:.64}to{transform:perspective(1600px) translateY(0) rotateX(0) scale(1);opacity:1}}
 @keyframes rise{from{translate:0 26px;opacity:.48}to{translate:0 0;opacity:1}}
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
  .hero{view-timeline:--hero block}
- body:not(.still) canvas,body:not(.still) .intro{
-  animation:drift linear both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%
+ body:not(.still) .intro{
+  animation:lift linear both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%
  }
  body:not(.still) .intro{animation-name:lift;animation-range:exit-crossing 40% exit-crossing 86%}
- body:not(.still) #shot{
+ body:not(.still) .screen{
   animation:approach cubic-bezier(.22,.6,.35,1) both;animation-timeline:view();animation-range:cover 0% cover 42%
  }
  body:not(.still) :is(.row,.features>div,#install h2){
   animation:rise linear both;animation-timeline:view();animation-range:cover 0% cover 24%
  }
  @media(max-width:850px){
-  body:not(.still) canvas{animation-range:exit-crossing 30% exit-crossing 100%}
+
   body:not(.still) .intro{animation-name:none}
  }
  }
 }
+
+.flight{position:absolute;inset:0 0 -52svh;z-index:-1;pointer-events:none;mask-image:linear-gradient(black 56%,transparent 99%)}
+.flight canvas{position:sticky;top:0;display:block;height:calc(100% - 52svh);pointer-events:auto}
+#tour{position:relative;margin-top:16svh}
+.screen{position:relative;transform-origin:center;perspective:1500px}
+.outgoing{position:absolute;inset:0;pointer-events:none}
+.row{position:relative;text-shadow:0 3px 20px #080818}
+.switch{background:#101120cf}
+.bar a,.bar div{filter:drop-shadow(0 1px 5px #090c18)}
+#install{position:relative;isolation:isolate;overflow:clip;padding-bottom:clamp(100px,13vw,230px);background:none}
+#install:before{content:"";position:absolute;z-index:-1;top:calc(100% - 7vw);left:-25%;width:150%;height:90vw;border-radius:50%;background:#090c18;box-shadow:0 -1px 2px #fff8cc,0 -6px 16px #f9925f,0 -22px 65px #dc5d43ac,0 -54px 120px #71478380,inset 0 10px 24px #a35458}
+@keyframes sunrise{from{translate:0 8vw;opacity:.3}to{translate:0 0;opacity:1}}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ #install{view-timeline:--end block}
+ body:not(.still) #install:before{animation:sunrise linear both;animation-timeline:--end;animation-range:entry 0% entry 100%}
+ }
+}
+body.still .flight{inset:0;mask-image:linear-gradient(black 82%,transparent)}
+body.still canvas{height:100%;position:absolute}
+@media(prefers-reduced-motion:reduce){body.still #tour{margin-top:0}}
+@media(max-width:850px){.flight{mask-image:linear-gradient(black 58%,#0007 76%,transparent 93%)}.row h2{text-shadow:0 2px 6px #090c18,0 0 22px #090c18}}
