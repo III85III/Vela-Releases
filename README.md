@@ -4,7 +4,7 @@
 
 Vela opens on a quiet orbital landscape. Start a search, pick up your last tab, or find a bookmark you saved in another browser. The Chromium engine starts when a page or a browser feature needs it.
 
-[Download the Windows beta](https://github.com/III85III/Vela-Releases/releases/tag/v1.2.0) · [Visit Vela](https://iii85iii.github.io/Vela-Releases/) · [Privacy](https://iii85iii.github.io/Vela-Releases/privacy.html)
+[Download the Windows beta](https://github.com/III85III/Vela-Releases/releases/tag/v1.3.0) · [Visit Vela](https://iii85iii.github.io/Vela-Releases/) · [Privacy](https://iii85iii.github.io/Vela-Releases/privacy.html)
 
 ![Vela in Night orbit](night.png)
 
@@ -16,7 +16,7 @@ Vela opens on a quiet orbital landscape. Start a search, pick up your last tab, 
 | Ctrl + Shift + O | Search your locally imported Chrome and Firefox library |
 | Ctrl + Space | Find a tool by name |
 
-Switch from Night orbit to Opal orbit with one click. Use Performance to put eligible inactive tabs to sleep. Choose English or Persian in the welcome panel. Some controls are still in English.
+Switch from Night orbit to Opal orbit with one click. Use Performance to put eligible inactive tabs to sleep. Choose from 20 interface languages at first launch or in Settings → Language. Some controls are still in English.
 
 ## Two pages, one window · 1.2
 
@@ -27,7 +27,7 @@ Open two sites in separate tabs. Right-click the other tab and select **Split wi
 - **Spaces** keeps your sign-ins, bookmarks and settings in separate local profiles.
 - **Island** floats above your window with playback controls and download status.
 - **Focus** runs a timer and blocks new visits to domains you list. **Boost** puts eligible idle tabs to sleep. Battery saver pauses wallpaper animation.
-- **Drop** transfers one file on trusted private Wi-Fi. The link is unencrypted and expires after five minutes. Anyone on the network with the link may use it. Incoming files require confirmation, are limited to 128 MiB and use the .download suffix. Verify files before opening them.
+- **Drop** transfers one file on trusted private Wi-Fi. Vela encrypts the file and its name with a key in the QR link. Each link works once and expires in five minutes. The limit is 128 MiB in either direction. Use trusted Wi-Fi only. An attacker on the network could replace the phone page served over HTTP. Anyone on the network with the link may use it. Incoming files require confirmation, are limited to 128 MiB and use the .download suffix. Verify files before opening them.
 - Use **Reader view**, save a full-page PNG or search text PDFs locally. Translation sends the public page address to Google Translate after language selection.
 
 ## More ways to browse
