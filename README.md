@@ -4,7 +4,7 @@
 
 Vela opens on a quiet orbital landscape. Start a search, pick up your last tab, or find a bookmark you saved in another browser. The Chromium engine starts when a page or a browser feature needs it.
 
-[Download the Windows beta](https://github.com/III85III/Vela-Releases/releases/tag/v1.0.2) · [Visit Vela](https://iii85iii.github.io/Vela-Releases/) · [Privacy](https://iii85iii.github.io/Vela-Releases/privacy.html)
+[Download the Windows beta](https://github.com/III85III/Vela-Releases/releases/tag/v1.1.0) · [Visit Vela](https://iii85iii.github.io/Vela-Releases/) · [Privacy](https://iii85iii.github.io/Vela-Releases/privacy.html)
 
 ![Vela in Night orbit](night.png)
 
@@ -18,9 +18,18 @@ Vela opens on a quiet orbital landscape. Start a search, pick up your last tab, 
 
 Switch from Night orbit to Opal orbit with one click. Use Performance to put eligible inactive tabs to sleep. Choose English or Persian in the welcome panel. Some controls are still in English.
 
+## Your own orbit · 1.1
+
+- **Ctrl + Shift + N** opens a private window. Temporary files can remain after a crash. Downloads are kept.
+- **Tab groups** are available from the tab context menu. Search by group with Ctrl + Shift + A.
+- **Site controls** can deny specific permission requests or exempt an origin from the limited tracker filter.
+- **Bookmark sync** exchanges encrypted changes through a synced folder you choose. Use a dedicated folder and the same pairing key on both devices. Deletions sync. Back up bookmarks before connecting.
+- **Browser colors** accepts hex codes. **Picture in picture** requires a compatible playing video on the main page.
+- The MSI registers Vela for HTTP and HTTPS. To use it by default, select Vela in Windows Default apps.
+
 ## Before you install
 
-Windows x64 and .NET Framework 4.8 are required. The beta is unsigned. Windows may display a publisher warning. Verify the SHA-256 digest on the release page before opening a file. Save passwords manually under Settings → Passwords. Anyone using your unlocked Windows account can view them. No form capture, sync or autofill. Keep a separate copy of important bookmarks.
+Windows x64 and .NET Framework 4.8 are required. The beta is unsigned. Windows may display a publisher warning. Verify the SHA-256 digest on the release page before opening a file. Save passwords manually under Settings → Passwords. Anyone using your unlocked Windows account can view them. You can explicitly fill a supported login form on its matching HTTPS origin. No form capture, submission or password sync. Keep a separate copy of important bookmarks.
 
 Optional update checks read a signed release notice from GitHub. Installed copies offer a verified installer download and request confirmation before opening setup. Upgrading from 1.0.1 and updating portable copies require a manual download. Uninstall through Windows Settings → Apps. This leaves your local profile in %LOCALAPPDATA%\Vela.
 
