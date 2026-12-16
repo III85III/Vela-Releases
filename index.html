@@ -4,8 +4,8 @@
 <title>Vela — A browser for Windows</title>
 <meta name="description" content="Explore Vela for Windows. Put two tabs side by side, separate projects into spaces and choose from 20 interface languages.">
 <meta property="og:image" content="https://iii85iii.github.io/Vela-Releases/night.png">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="orbit.css?v=flight1"><script defer src="orbit.js?v=flight1"></script>
-</head><body>
+<link rel="preload" href="light.png" as="image" fetchpriority="low"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="orbit.css?v=nova2"><script defer src="orbit.js?v=nova2"></script>
+</head><body><div class="track" aria-hidden="true"></div>
 <header><a class="brand" href="./"><img src="favicon.ico" width="36" height="36" alt="">Vela</a>
 <nav><a href="#tour" data-fa="گشت در ویلا">Explore</a><a href="privacy.html" data-fa="حریم خصوصی">Privacy</a><a href="https://github.com/III85III/Vela-Releases/issues" data-fa="بازخورد ↗">Feedback ↗</a></nav>
 <button id="lang" lang="fa">◎　فارسی</button></header>
@@ -22,14 +22,39 @@
 <div class="bar"><a href="#tour" data-fa="↓　گشت در ویلا">↓　Explore Vela</a><div><span data-fa="برای چرخاندن مدار بکش">Drag to tilt the rings</span> <button id="pause" aria-label="Pause animation">Ⅱ</button></div></div>
 </section>
 <section id="tour">
-<div class="row"><h2 data-fa="آسمونت رو انتخاب کن">Choose your sky.</h2><div class="switch"><button data-img="night" aria-pressed="true" data-fa="☾　شب">☾　Night</button><button data-img="light" aria-pressed="false" data-fa="☀　روز">☀　Day</button></div></div>
-<div class="screen"><img id="shot" src="night.png" width="1280" height="800" alt="Vela new tab"></div>
+<div class="row"><h2 data-fa="آسمونت رو انتخاب کن">Choose your sky.</h2><div class="switch">
+<button data-img="night" aria-pressed="false" data-fa="☾　شب">☾　Night</button>
+<button data-img="compare" aria-pressed="true" data-fa="◐　مقایسه">◐　Compare</button>
+<button data-img="light" aria-pressed="false" data-fa="☀　روز">☀　Day</button></div></div>
+<div class="screen" dir="ltr">
+<img id="shot" src="night.png" width="1280" height="800" alt="Vela at night">
+<img class="daylight" src="light.png" width="1280" height="800" alt="Vela by day">
+<div class="beam" aria-hidden="true"><span>‹　›</span></div>
+<input id="divide" aria-label="Daylight percentage" type="range" min="0" max="100" value="36">
+</div>
+<p class="hint" data-fa="خط وسط تصویر رو بکش تا شب و روز رو کنار هم ببینی.">Drag across the window to move between night and day.</p>
 <div class="features">
 <div><small>01 / 03</small><h3 data-fa="دو صفحه کنار هم">Side by side</h3><p data-fa="روی زبانهٔ دوم راست‌کلیک کن و گزینهٔ تقسیم صفحه رو بزن تا هر دو رو با هم ببینی.">Right-click a second loaded tab and choose “Split with this tab” to compare two pages.</p></div>
 <div><small>02 / 03</small><h3 data-fa="فضاهای جدا">Separate spaces</h3><p data-fa="برای کار و استفادهٔ شخصی پروفایل‌های جدا بساز. با جمع کردن زبانه‌های عمودی فضای بیشتری داری.">Keep work and personal browsing in separate local profiles. Fold vertical tabs into a narrow rail.</p></div>
 <div><small>03 / 03</small><h3 data-fa="۲۰ زبان">20 languages</h3><p data-fa="در اولین اجرا یا از بخش زبان در تنظیمات، فارسی رو انتخاب کن. بعضی پیام‌ها هنوز انگلیسی‌اند.">Pick a language at first launch or in Settings. Some dialogs still appear in English.</p></div>
 </div>
-<details><summary data-fa="نمای ابزارها و زبانه‌های عمودی　/　Ctrl + Space">See tools and vertical tabs　/　Ctrl + Space</summary><img loading="lazy" src="workspace.png" alt="Vela tools and vertical tabs"></details>
+<section class="atlas">
+<div class="guide"><small data-fa="راهنمای تعاملی">Guided tour</small>
+<h2 data-fa="یه نگاه نزدیک‌تر">A closer look.</h2>
+<div class="steps">
+<button aria-pressed="true" data-fa="۰۱　 نمای کلی">01　 Overview</button>
+<button aria-pressed="false" data-fa="۰۲　 زبانه‌های عمودی">02　 Vertical tabs</button>
+<button aria-pressed="false" data-fa="۰۳　 ابزارهای فضای کار">03　 Workspace tools</button>
+<button aria-pressed="false" data-fa="۰۴　 ابزارهای صفحه">04　 Page tools</button>
+</div></div>
+<div class="scope">
+<div class="lens" dir="ltr"><img loading="lazy" src="workspace.png" width="1280" height="800" alt="Vela workspace"></div>
+<div aria-live="polite">
+<p data-fa="برای باز کردن ابزارها و فضاها، Ctrl + Space رو بزن.">Press Ctrl + Space to open Tools &amp; Spaces.</p>
+<p hidden data-fa="از ستون کناری بین زبانه‌ها جابه‌جا شو. برای فضای بیشتر، بالای ستون روی Collapse بزن.">Switch tabs along the left edge. Choose Collapse at the top to give the page more room.</p>
+<p hidden data-fa="برای دیدن دو صفحه کنار هم، از پنل سمت راست Split view رو انتخاب کن.">Choose Split view in the right panel to put two pages next to each other.</p>
+<p hidden data-fa="برای ذخیرهٔ کل صفحه در یک تصویر، Full page screenshot رو انتخاب کن.">Choose Full page screenshot to save a long page as one image.</p>
+</div></div></section>
 </section>
 <section id="install"><h2 data-fa="ویلا برای ویندوز">Vela for Windows</h2>
 <p data-fa="نسخهٔ آزمایشی ۱.۳.۰ برای ویندوز ۶۴ بیتی به ‎.NET Framework 4.8 نیاز داره و امضای دیجیتال نداره. قبل از نصب هش فایل رو بررسی کن و همهٔ پنجره‌های ویلا رو ببند.">Beta 1.3.0 requires Windows x64 and .NET Framework 4.8. This build is unsigned. Verify the checksum before installing and close Vela before upgrading.</p>

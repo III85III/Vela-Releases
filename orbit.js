@@ -61,6 +61,7 @@ function flare(x,y,scale){
  c.scale(3.3,.018);c.fillRect(-1,-1,2,2)
  c.restore()
 }
+let cursor=null
 function draw(){
  c.clearRect(0,0,w,h)
  const scroll=paused?0:Math.max(0,window.scrollY)
@@ -75,7 +76,16 @@ function draw(){
  for(const [x,y,f,a] of stars){
   const depth=1+progress*f*1.6
   const u=(x*w-cx)*depth+dx*f*13,v=(y*h-cy)*depth+dy*f*12
-  const sx=cx+u,sy=cy+v
+  let sx=cx+u,sy=cy+v
+  if(cursor&&!paused&&!mobile){
+   const mx=sx-cursor.x,my=sy-cursor.y
+   const warp=Math.exp(-(mx*mx+my*my)/8500)
+   sx+=mx*warp*.74;sy+=my*warp*.74
+   if(warp>.32){
+    c.beginPath();c.moveTo(sx,sy);c.lineTo(cursor.x,cursor.y)
+    c.strokeStyle='rgba(255,215,181,'+(warp*.38)+')';c.lineWidth=.85;c.stroke()
+   }
+  }
   if(sx<0||sx>w||sy<0||sy>h)continue
   c.fillStyle='rgba(255,241,222,'+(.42+.27*Math.sin(time+a))+')'
   c.fillRect(sx,sy,f*1.7,f*1.7)
@@ -85,6 +95,7 @@ function draw(){
   }
   if(f>.987){c.fillRect(sx-4,sy,9,1);c.fillRect(sx,sy-4,1,9)}
  }
+ if(cursor&&!paused&&!mobile)flare(cursor.x,cursor.y,18)
  const meteor=(time+1)%9
  if(meteor<1.6){
   const x=w*(.91-.28*meteor),y=h*(.04+meteor*.22)
@@ -142,11 +153,12 @@ canvas.onpointermove=e=>{
  }
  const dir=fa?-1:1
  const bounds=canvas.getBoundingClientRect()
+ cursor={x:fa?bounds.right-e.clientX:e.clientX-bounds.left,y:e.clientY-bounds.top}
  tx=dir*(2*(e.clientX-bounds.left)/bounds.width-1);ty=2*(e.clientY-bounds.top)/bounds.height-1
  if(drag){tilt=Math.max(-.55,Math.min(.76,drag[1]+dir*(e.clientX-drag[0])/(1.65*r)));if(paused)draw()}
 }
 canvas.onlostpointercapture=()=>{drag=null;tx=ty=0}
-canvas.onpointerleave=()=>{tx=ty=0}
+canvas.onpointerleave=()=>{cursor=null;tx=ty=0}
 $('#pause').onclick=()=>{paused=!paused;update()}
 reduced.onchange=()=>{paused=reduced.matches;update()}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
@@ -157,6 +169,8 @@ function language(value){
  document.documentElement.dir=fa?'rtl':'ltr'
  $('#lang').textContent=fa?'◎　EN':'◎　فارسی'
  $('#lang').lang=fa?'en':'fa'
+ $('#divide').setAttribute('aria-label',fa?'درصد نمایش روز':'Daylight percentage')
+ $('#divide').removeAttribute('aria-valuetext')
  document.querySelectorAll('[data-fa]').forEach(el=>{
   el.dataset.en??=el.textContent;el.textContent=fa?el.dataset.fa:el.dataset.en
  })
@@ -164,22 +178,26 @@ function language(value){
 }
 $('#lang').onclick=()=>{language(!fa);try{localStorage.velaSite=fa?'fa':'en'}catch{}}
 try{language(localStorage.velaSite==='fa')}catch{language(false)}
-document.querySelectorAll('[data-img]').forEach(btn=>btn.onclick=()=>{
- const shot=$('#shot'),src=btn.dataset.img+'.png'
- if(shot.getAttribute('src')===src)return
- const layer=shot.cloneNode()
- layer.removeAttribute('id');layer.alt='';layer.className='outgoing'
- $('.screen').querySelector('.outgoing')?.remove()
- shot.src=src
- if(!paused){
-  $('.screen').append(layer)
-  shot.decode().catch(()=>{}).then(()=>{
-   if(!layer.isConnected)return
-   const center=btn.dataset.img==='light'?'80% 18%':'20% 82%'
-   const wipe=layer.animate([{clipPath:'circle(125% at '+center+')'},{clipPath:'circle(0% at '+center+')'}],{duration:940,easing:'cubic-bezier(.65,0,.2,1)'})
-   wipe.onfinish=()=>layer.remove()
-  })
- }
- document.querySelectorAll('[data-img]').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
+const divide=$('#divide'),screenBox=$('.screen'),hint=$('.hint')
+function split(value){
+ screenBox.style.setProperty('--split',value+'%')
+ divide.setAttribute('aria-valuetext',fa?value+' درصد روز':value+'% daylight')
+}
+divide.oninput=()=>split(divide.value)
+function choose(mode){
+ const compare=mode==='compare'
+ screenBox.classList.toggle('single',!compare)
+ divide.hidden=hint.hidden=!compare
+ split(compare?divide.value:mode==='light'?100:0)
+ document.querySelectorAll('[data-img]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.img)))
+}
+document.querySelectorAll('[data-img]').forEach(btn=>btn.onclick=()=>choose(btn.dataset.img))
+choose('compare')
+const stops=['none','scale(3) translate(33.33%,33.33%)','scale(2.6) translate(-30.77%,24%)','scale(2.8) translate(-32.14%,-32.14%)']
+const steps=document.querySelectorAll('.steps button')
+steps.forEach((btn,i)=>btn.onclick=()=>{
+ steps.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)))
+ document.querySelectorAll('.scope p').forEach((el,j)=>el.hidden=j!==i)
+ $('.lens img').style.transform=stops[i]
 })
 resize()
